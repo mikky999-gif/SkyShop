@@ -8,6 +8,9 @@ import org.skypro.skyshop.model.search.Searchable;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class StorageService {
@@ -18,16 +21,10 @@ public class StorageService {
     public StorageService() {
         this.productsById = new HashMap<>();
         this.articlesById = new HashMap<>();
-    }
-
-    public Collection<Searchable> getAllSearchables() {
-        Collection<Searchable> allItems = new ArrayList<>(productsById.values());
-        allItems.addAll(articlesById.values());
-        return allItems;
+        initializeTestData();
     }
 
     private void initializeTestData() {
-
         UUID orangeUuid = UUID.randomUUID();
         Product orangeProduct = new SimpleProduct(orangeUuid, "Апельсин", 80);
         productsById.put(orangeUuid, orangeProduct);
@@ -61,6 +58,16 @@ public class StorageService {
         articlesById.put(mathUuid, mathArticle);
     }
 
+    public Optional<Product> getProductById(UUID id) {
+        return Optional.ofNullable(productsById.get(id));
+    }
+
+    public Collection<Searchable> getAllSearchables() {
+        Collection<Searchable> allItems = new ArrayList<>(productsById.values());
+        allItems.addAll(articlesById.values());
+        return allItems;
+    }
+
     public Collection<Product> getAllProducts() {
         return productsById.values();
     }
@@ -68,5 +75,4 @@ public class StorageService {
     public Collection<Article> getAllArticles() {
         return articlesById.values();
     }
-
 }
