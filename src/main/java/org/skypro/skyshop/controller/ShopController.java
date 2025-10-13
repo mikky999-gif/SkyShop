@@ -1,5 +1,7 @@
 package org.skypro.skyshop.controller;
 
+import org.skypro.skyshop.exception.NoSuchProductException;
+import org.skypro.skyshop.exception.ShopError;
 import org.skypro.skyshop.model.article.Article;
 import org.skypro.skyshop.model.product.Product;
 import org.skypro.skyshop.model.search.SearchResult;
@@ -52,5 +54,15 @@ public class ShopController {
     @GetMapping("/basket")
     public UserBasket getUserBasket() {
         return basketService.getUserBasket();
+    }
+
+    @ControllerAdvice
+    public class GlobalExceptionHandler {
+
+        @ExceptionHandler(NoSuchProductException.class)
+        @ResponseBody
+        public ShopError handleNoSuchProductException(NoSuchProductException ex) {
+            return new ShopError("PRODUCT_NOT_FOUND", ex.getMessage());
+        }
     }
 }
