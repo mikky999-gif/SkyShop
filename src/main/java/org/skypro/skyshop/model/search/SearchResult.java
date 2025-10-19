@@ -1,18 +1,19 @@
 package org.skypro.skyshop.model.search;
 
+import java.util.UUID;
 
 public class SearchResult {
-    private final String id;
+    private final UUID id;
     private final String name;
     private final String contentType;
 
-    public SearchResult(String id, String name, String contentType) {
+    public SearchResult(UUID id, String name, String contentType) {
         this.id = id;
         this.name = name;
         this.contentType = contentType;
     }
 
-    public String getId() {
+    public UUID getId() {
         return id;
     }
 
@@ -25,10 +26,6 @@ public class SearchResult {
     }
 
     public static SearchResult fromSearchable(Searchable searchable) {
-        return new SearchResult(
-                searchable.getId().toString(),
-                searchable.getObjectName(),
-                searchable.getContentType()
-        );
+        return new SearchResult(searchable.getId(), searchable.getObjectName(), searchable.getContentType());
     }
 }

@@ -7,7 +7,6 @@ public interface Searchable {
     String searchTerm();
     String getContentType();
     String getObjectName();
-
     UUID getId();
 
     default String getStringRepresentation() {

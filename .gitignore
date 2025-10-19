@@ -22,12 +22,10 @@ target/
 /nbdist/
 /.nb-gradle/
 build/
-!**/src/test/**/build/
 ### VS Code ###
 .vscode/
 
 /pom.xml
 /.mvn/
-/src/test/
 /.mvn/
 /.mvn/wrapper/
